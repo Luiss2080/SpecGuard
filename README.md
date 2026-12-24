@@ -37,6 +37,21 @@ import { lintSpec } from '@luiss2080/specguard';
 const { problemas, errores } = lintSpec(markdown, { archivo: 'spec.md' });
 ```
 
+## 📱 Capturas
+
+Salida real de la terminal, ejecutada desde la raíz del repositorio con Node.js 22. Los archivos `.md` analizados son ejemplos ficticios:
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/cli-errores.png"><img src="docs/screenshots/cli-errores.png" width="440" alt="Terminal con speclint sobre specs/pedidos.md: 2 errores y 2 advertencias, código de salida 1" /></a><br /><sub>Una spec con ID duplicado, requisito sin patrón EARS, requisito compuesto y término vago: sale con código 1</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/cli-sin-errores.png"><img src="docs/screenshots/cli-sin-errores.png" width="440" alt="Terminal con speclint --strict sobre una spec válida: 0 errores y código de salida 0" /></a><br /><sub>Spec válida con <code>--strict</code>: sale con código 0</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/cli-json.png"><img src="docs/screenshots/cli-json.png" width="440" alt="Salida JSON de speclint con los requisitos y su tipo EARS" /></a><br /><sub>Salida <code>--json</code> para CI, con el tipo EARS de cada requisito</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/pruebas.png"><img src="docs/screenshots/pruebas.png" width="440" alt="Resultado de node --test: 7 pruebas pasan" /></a><br /><sub>Las 7 pruebas del repositorio</sub></td>
+  </tr>
+</table>
+
 ## ✨ Características
 
 | Regla | Severidad | Qué detecta |
