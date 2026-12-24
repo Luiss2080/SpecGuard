@@ -17,6 +17,13 @@ const VAGOS = [
   'fast', 'easy', 'user-friendly', 'appropriate', 'adequate', 'optimal', 'flexible', 'robust', 'intuitive',
 ];
 
+// Los adjetivos en -o también se detectan en femenino y plural (rápida, rápidos, rápidas)
+const patronVago = (v) => {
+  const base = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const forma = /[^\/]o$/.test(v) ? `${base.slice(0, -1)}[oa]s?` : /(?:il|ble)$/.test(v) ? `${base}(?:e?s)?` : base;
+  return new RegExp(`(^|[^\\p{L}])${forma}($|[^\\p{L}])`, 'u');
+};
+
 const LINEA_REQ = /^\s*(?:[-*+]\s*)?(?:\*\*)?([A-Z][A-Z0-9]*-\d+)(?:\*\*)?\s*[:.\-–—]\s*(.+?)\s*$/;
 
 function limpiar(texto) {
@@ -66,7 +73,7 @@ export function lintSpec(markdown, { archivo = '<memoria>' } = {}) {
     }
 
     const lower = r.texto.toLowerCase();
-    const vago = VAGOS.find((v) => new RegExp(`(^|[^\\p{L}])${v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(lower));
+    const vago = VAGOS.find((v) => patronVago(v).test(lower));
     if (vago) add('termino-vago', 'warning', r, `${r.id} usa un término ambiguo ("${vago}"): define un criterio medible.`);
   }
 
