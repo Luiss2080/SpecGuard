@@ -42,6 +42,14 @@ test('detecta IDs duplicados, no-ears, compuestos y términos vagos', () => {
   assert.equal(errores, 2);
 });
 
+test('detecta términos vagos en femenino y plural', () => {
+  for (const t of ['rápida', 'rápidos', 'fáciles', 'intuitivas', 'óptima', 'flexibles', 'etc']) {
+    const { problemas } = lintSpec(`REQ-001: El sistema deberá mostrar pantallas ${t}.`);
+    assert.deepEqual(problemas.map((p) => p.regla), ['termino-vago'], t);
+  }
+  assert.equal(lintSpec('REQ-001: El sistema deberá guardar en modo modernizado.').problemas.length, 0);
+});
+
 test('spec sin requisitos es un error', () => {
   assert.equal(lintSpec('# Solo un título').errores, 1);
 });
